@@ -1,0 +1,485 @@
+:root {
+    --background-color: #f4f7f6;
+    --card-background-color: #ffffff;
+    --text-color: #333333;
+    --header-bg-color: #e0e0e0;
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --border-color: #e0e0e0;
+    --input-bg-color: #f9f9f9;
+    --input-border-color: #cccccc;
+    --table-header-bg: #f0f0f0;
+    --table-row-hover: #f5f5f5;
+    --delete-btn-color: #dc3545;
+    --delete-btn-hover-color: #c82333;
+    --edit-btn-color: #ffc107;
+    --edit-btn-hover-color: #e0a800;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] {
+    --background-color: #282c34;
+    --card-background-color: #3a3f47;
+    --text-color: #e0e0e0;
+    --header-bg-color: #21252b;
+    --primary-color: #61dafb;
+    --primary-hover-color: #21a1f1;
+    --border-color: #444444;
+    --input-bg-color: #2f333a;
+    --input-border-color: #555555;
+    --table-header-bg: #333842;
+    --table-row-hover: #4a4f58;
+    --delete-btn-color: #e74c3c;
+    --delete-btn-hover-color: #c0392b;
+    --edit-btn-color: #f1c40f;
+    --edit-btn-hover-color: #d4ac0d;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--header-bg-color);
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+header h1 {
+    font-size: 1.8em;
+    color: var(--text-color);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.theme-toggle, .language-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.language-toggle {
+    font-size: 1em;
+    font-weight: 600;
+    padding: 8px 12px;
+    border: 1px solid var(--input-border-color);
+    color: var(--text-color);
+}
+
+.language-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .language-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.language-toggle .lang-ar {
+    display: none;
+}
+
+[lang="ar"] .language-toggle .lang-en {
+    display: none;
+}
+
+[lang="ar"] .language-toggle .lang-ar {
+    display: inline;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle .icon-dark {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-light {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-dark {
+    display: inline;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+.item-form-card, .item-list-card {
+    background-color: var(--card-background-color);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.item-form-card h2, .item-list-card h2 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg-color);
+    color: var(--text-color);
+    font-size: 1em;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+#search-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg-color);
+    color: var(--text-color);
+    font-size: 1em;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.category-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.category-input-group select {
+    flex-grow: 1;
+    margin-bottom: 0; /* Reset margin for select within group */
+}
+
+.category-input-group .secondary-btn {
+    background-color: var(--header-bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--input-border-color);
+    padding: 8px 15px;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.category-input-group .secondary-btn:hover {
+    background-color: var(--border-color);
+    transform: translateY(-1px);
+}
+
+.form-group input[type="text"]#item-category-new,
+.form-group input[type="text"]#edit-item-category-new { /* Target the "Or add new category" input */
+    margin-top: 10px; /* Add space above the new category input */
+}
+
+/* Category List in Modal */
+#category-list-container {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.category-item span {
+    font-weight: 600;
+}
+
+.category-item .delete-category-btn {
+    background-color: var(--delete-btn-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.category-item .delete-category-btn:hover {
+    background-color: var(--delete-btn-hover-color);
+    transform: translateY(-1px);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+#inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--card-background-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#inventory-table th,
+#inventory-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+#inventory-table th {
+    background-color: var(--table-header-bg);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+#inventory-table tbody tr:hover {
+    background-color: var(--table-row-hover);
+    transition: background-color 0.2s ease;
+}
+
+.action-buttons button {
+    margin-right: 8px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.edit-btn {
+    background-color: var(--edit-btn-color);
+    color: #333;
+    border: none;
+}
+
+.edit-btn:hover {
+    background-color: var(--edit-btn-hover-color);
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    background-color: var(--delete-btn-color);
+    color: white;
+    border: none;
+}
+
+.delete-btn:hover {
+    background-color: var(--delete-btn-hover-color);
+    transform: translateY(-1px);
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: var(--modal-overlay-bg); /* Black w/ opacity */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-background-color);
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.close-button {
+    color: var(--text-color);
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#edit-item-form .form-group {
+    margin-bottom: 15px;
+}
+
+#edit-item-form .btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    header h1 {
+        margin-bottom: 10px;
+    }
+
+    .category-input-group {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .category-input-group .secondary-btn {
+        width: 100%;
+    }
+
+    .container {
+        margin: 10px auto;
+        padding: 0 10px;
+    }
+
+    .item-form-card, .item-list-card {
+        padding: 15px;
+    }
+
+    #inventory-table th,
+    #inventory-table td {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .action-buttons button {
+        padding: 6px 8px;
+        font-size: 0.8em;
+        margin-right: 5px;
+    }
+}
